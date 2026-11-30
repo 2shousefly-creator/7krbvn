@@ -34,8 +34,8 @@ test('corridor: tier headings carry counts', () => {
   assert.ok(html.includes('Tier D — 10 Card'));
 });
 
-test('corridor: still 6 article sections, no source attribution', () => {
-  assert.equal((html.match(/class="article-section"/g) || []).length, 6);
+test('corridor: still 7 article sections, no source attribution', () => {
+  assert.equal((html.match(/class="article-section"/g) || []).length, 7);
   assert.ok(!html.includes('Atlas'));
   assert.ok(!html.includes('GameWith'));
 });
@@ -44,4 +44,17 @@ test('corridor: anchor balance', () => {
   const open = (html.match(/<a /g) || []).length;
   const close = (html.match(/<\/a>/g) || []).length;
   assert.equal(open, close, `open <a (${open}) != close </a> (${close})`);
+});
+
+test('corridor: incident 50 / curio 26 / growth 42 / difficulty 5 rows', () => {
+  const rowsAfter = (anchor) => {
+    const m = html.match(new RegExp(anchor + '[\\s\\S]*?<tbody>([\\s\\S]*?)</tbody>'));
+    assert.ok(m, `missing table after ${anchor}`);
+    return (m[1].match(/<tr>/g) || []).length;
+  };
+  assert.equal(rowsAfter('id="incident"'), 50, 'incident table should have 50 rows');
+  assert.equal(rowsAfter('id="danh-sach-curio"'), 26, 'curio table should have 26 rows');
+  assert.equal(rowsAfter('id="cay-season-growth"'), 19, 'season growth tree should have 19 nodes');
+  assert.equal(rowsAfter('id="cay-default-growth"'), 23, 'default growth tree should have 23 nodes');
+  assert.equal(rowsAfter('id="bang-do-kho"'), 5, 'difficulty table should have 5 rows');
 });
