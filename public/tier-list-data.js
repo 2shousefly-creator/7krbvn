@@ -1300,8 +1300,8 @@ const TIER_LIST_DATA = {
         {
           "category": "DAMAGE_DEALERS",
           "tier": "SS",
-          "hero_id": "fai",
-          "tx": "T4"
+          "hero_id": "shinobu-kocho",
+          "tx": "T2"
         },
         {
           "category": "DAMAGE_DEALERS",
@@ -1312,8 +1312,8 @@ const TIER_LIST_DATA = {
         {
           "category": "DAMAGE_DEALERS",
           "tier": "SS",
-          "hero_id": "shinobu-kocho",
-          "tx": "T2"
+          "hero_id": "fai",
+          "tx": "T4"
         },
         {
           "category": "DAMAGE_DEALERS",
@@ -1620,7 +1620,7 @@ const TIER_LIST_DATA = {
           "category": "DAMAGE_DEALERS",
           "tier": "SSS",
           "hero_id": "fai",
-          "tx": "T6"
+          "tx": "T4"
         },
         {
           "category": "DAMAGE_DEALERS",
@@ -2107,7 +2107,7 @@ const TIER_LIST_DATA = {
       "key": "advent-expedition",
       "label": "Advent Expedition",
       "group": "pve",
-      "last_edit": "2026-11-15",
+      "last_edit": "2026-11-26",
       "categories": [
         {
           "key": "SINGLE_TARGET",
@@ -2178,20 +2178,14 @@ const TIER_LIST_DATA = {
         {
           "category": "SINGLE_TARGET",
           "tier": "SSS",
-          "hero_id": "xiao-qiao",
+          "hero_id": "shinobu-kocho",
           "tx": "T6"
         },
         {
           "category": "SINGLE_TARGET",
           "tier": "SSS",
-          "hero_id": "daisy",
-          "tx": "T6"
-        },
-        {
-          "category": "SINGLE_TARGET",
-          "tier": "SS",
           "hero_id": "fai",
-          "tx": "T0"
+          "tx": "T4"
         },
         {
           "category": "SINGLE_TARGET",
@@ -2202,7 +2196,13 @@ const TIER_LIST_DATA = {
         {
           "category": "SINGLE_TARGET",
           "tier": "SS",
-          "hero_id": "shinobu-kocho",
+          "hero_id": "xiao-qiao",
+          "tx": "T6"
+        },
+        {
+          "category": "SINGLE_TARGET",
+          "tier": "SS",
+          "hero_id": "daisy",
           "tx": "T6"
         },
         {
@@ -2520,6 +2520,17 @@ const TIER_LIST_DATA = {
       ],
       "changelog": [
         {
+          "date": "2026-11-26",
+          "by_category": {
+            "SINGLE_TARGET": [
+              "Daisy ~ SSS > SS",
+              "Fai ~ SS > SSS",
+              "Shinobu Kocho ~ SS > SSS",
+              "Xiao Qiao ~ SSS > SS"
+            ]
+          }
+        },
+        {
           "date": "2026-11-15",
           "by_category": {
             "UNIQUE_TANK_HEAL": [
@@ -2579,7 +2590,7 @@ const TIER_LIST_DATA = {
       "key": "adventure-infinite-tower",
       "label": "Adventure & Infinite Tower",
       "group": "pve",
-      "last_edit": "2026-11-12",
+      "last_edit": "2026-11-26",
       "categories": [
         {
           "key": "DAMAGE_DEALERS",
@@ -2705,6 +2716,12 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "DAMAGE_DEALERS",
+          "tier": "A",
+          "hero_id": "bael",
+          "tx": "T0"
+        },
+        {
+          "category": "DAMAGE_DEALERS",
           "tier": "B",
           "hero_id": "jave",
           "tx": "T0"
@@ -2753,8 +2770,14 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "BUFFERS_DEBUFFERS",
-          "tier": "SS",
+          "tier": "SSS",
           "hero_id": "fai",
+          "tx": "T0"
+        },
+        {
+          "category": "BUFFERS_DEBUFFERS",
+          "tier": "SS",
+          "hero_id": "randgrid",
           "tx": "T0"
         },
         {
@@ -2785,12 +2808,6 @@ const TIER_LIST_DATA = {
           "category": "BUFFERS_DEBUFFERS",
           "tier": "SS",
           "hero_id": "karl-heron",
-          "tx": "T0"
-        },
-        {
-          "category": "BUFFERS_DEBUFFERS",
-          "tier": "SS",
-          "hero_id": "randgrid",
           "tx": "T0"
         },
         {
@@ -3132,6 +3149,17 @@ const TIER_LIST_DATA = {
       ],
       "changelog": [
         {
+          "date": "2026-11-26",
+          "by_category": {
+            "DAMAGE_DEALERS": [
+              "Bael ~ Added to A-Tier"
+            ],
+            "BUFFERS_DEBUFFERS": [
+              "Fai ~ SS > SSS"
+            ]
+          }
+        },
+        {
           "date": "2026-11-12",
           "by_category": {
             "DAMAGE_DEALERS": [
@@ -3341,7 +3369,7 @@ const TIER_LIST_DATA = {
       "key": "arena",
       "label": "Arena",
       "group": "pvp",
-      "last_edit": "2026-11-25",
+      "last_edit": "2026-11-29",
       "categories": [
         {
           "key": "ATTACK",
@@ -3413,6 +3441,12 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "ATTACK",
+          "tier": "SSS",
+          "hero_id": "fai",
+          "tx": "T0"
+        },
+        {
+          "category": "ATTACK",
           "tier": "SS",
           "hero_id": "tanjiro-kamado",
           "tx": "T6"
@@ -3464,12 +3498,6 @@ const TIER_LIST_DATA = {
           "tier": "B",
           "hero_id": "teo",
           "tx": "T6"
-        },
-        {
-          "category": "ATTACK",
-          "tier": "C",
-          "hero_id": "fai",
-          "tx": "T0"
         },
         {
           "category": "ATTACK",
@@ -3564,8 +3592,14 @@ const TIER_LIST_DATA = {
         {
           "category": "MAGIC",
           "tier": "SS",
-          "hero_id": "omok",
-          "tx": "T6"
+          "hero_id": "melia",
+          "tx": "T0"
+        },
+        {
+          "category": "MAGIC",
+          "tier": "SS",
+          "hero_id": "shinobu-kocho",
+          "tx": "T2"
         },
         {
           "category": "MAGIC",
@@ -3576,25 +3610,13 @@ const TIER_LIST_DATA = {
         {
           "category": "MAGIC",
           "tier": "SS",
-          "hero_id": "shinobu-kocho",
-          "tx": "T2"
+          "hero_id": "bael",
+          "tx": "T0"
         },
         {
           "category": "MAGIC",
           "tier": "S",
-          "hero_id": "yeonhee",
-          "tx": "T6"
-        },
-        {
-          "category": "MAGIC",
-          "tier": "S",
-          "hero_id": "skuld",
-          "tx": "T6"
-        },
-        {
-          "category": "MAGIC",
-          "tier": "S",
-          "hero_id": "freyja",
+          "hero_id": "omok",
           "tx": "T6"
         },
         {
@@ -3606,14 +3628,26 @@ const TIER_LIST_DATA = {
         {
           "category": "MAGIC",
           "tier": "A",
-          "hero_id": "melia",
+          "hero_id": "juri",
           "tx": "T0"
         },
         {
           "category": "MAGIC",
           "tier": "A",
-          "hero_id": "juri",
-          "tx": "T0"
+          "hero_id": "freyja",
+          "tx": "T6"
+        },
+        {
+          "category": "MAGIC",
+          "tier": "A",
+          "hero_id": "skuld",
+          "tx": "T6"
+        },
+        {
+          "category": "MAGIC",
+          "tier": "A",
+          "hero_id": "yeonhee",
+          "tx": "T6"
         },
         {
           "category": "MAGIC",
@@ -3707,20 +3741,20 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "DEFENSE",
+          "tier": "SS",
+          "hero_id": "li",
+          "tx": "T6"
+        },
+        {
+          "category": "DEFENSE",
           "tier": "A",
           "hero_id": "rudy",
           "tx": "T6"
         },
         {
           "category": "DEFENSE",
-          "tier": "SS",
+          "tier": "A",
           "hero_id": "radgrid",
-          "tx": "T6"
-        },
-        {
-          "category": "DEFENSE",
-          "tier": "SS",
-          "hero_id": "li",
           "tx": "T6"
         },
         {
@@ -3936,21 +3970,37 @@ const TIER_LIST_DATA = {
       ],
       "changelog": [
         {
-          "date": "2026-11-25",
+          "date": "2026-11-29",
           "by_category": {
-            "DEFENSE": [
-              "Li ~ Added to SS-Tier",
-              "Rudy ~ SSS > A"
-            ],
-            "SUPPORT": [
-              "Clemyth ~ SS > SSS"
+            "MAGIC": [
+              "Bael ~ S > SS"
             ],
             "ATTACK": [
-              "Eve ~ SS > SSS"
+              "Fai ~ SS > SSS",
+              "Tanjiro Kamado ~ S > SS"
+            ]
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "by_category": {
+            "MAGIC": [
+              "Bael ~ Added to S-Tier",
+              "Freyja ~ S > A",
+              "Melia ~ A > SS",
+              "O'Mok ~ SS > S",
+              "Skuld ~ S > A",
+              "Yeonhee ~ S > A"
             ],
-            "UNIVERSAL": [
-              "Giyu Tomioka ~ SS > SSS",
-              "Aris ~ SSS > S"
+            "ATTACK": [
+              "Eve ~ SS > SSS",
+              "Fai ~ C > SS",
+              "Tanjiro Kamado ~ SS > S"
+            ],
+            "DEFENSE": [
+              "Li ~ Added to SSS-Tier",
+              "Radgrid ~ SS > A",
+              "Rudy ~ SSS > SS"
             ]
           }
         },
@@ -4098,7 +4148,7 @@ const TIER_LIST_DATA = {
       "key": "total-war",
       "label": "Total War",
       "group": "pvp",
-      "last_edit": "2026-11-25",
+      "last_edit": "2026-11-29",
       "categories": [
         {
           "key": "ATTACK",
@@ -4164,6 +4214,12 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "ATTACK",
+          "tier": "SSS",
+          "hero_id": "fai",
+          "tx": "T0"
+        },
+        {
+          "category": "ATTACK",
           "tier": "SS",
           "hero_id": "zenitsu-agatsuma",
           "tx": "T6"
@@ -4225,8 +4281,8 @@ const TIER_LIST_DATA = {
         {
           "category": "ATTACK",
           "tier": "C",
-          "hero_id": "fai",
-          "tx": "T0"
+          "hero_id": "colt",
+          "tx": "T2"
         },
         {
           "category": "ATTACK",
@@ -4238,12 +4294,6 @@ const TIER_LIST_DATA = {
           "category": "ATTACK",
           "tier": "C",
           "hero_id": "kyle",
-          "tx": "T2"
-        },
-        {
-          "category": "ATTACK",
-          "tier": "C",
-          "hero_id": "colt",
           "tx": "T2"
         },
         {
@@ -4328,6 +4378,12 @@ const TIER_LIST_DATA = {
           "category": "MAGIC",
           "tier": "SS",
           "hero_id": "shinobu-kocho",
+          "tx": "T2"
+        },
+        {
+          "category": "MAGIC",
+          "tier": "SS",
+          "hero_id": "bael",
           "tx": "T2"
         },
         {
@@ -4482,19 +4538,13 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "DEFENSE",
-          "tier": "SS",
-          "hero_id": "li",
-          "tx": "T6"
-        },
-        {
-          "category": "DEFENSE",
           "tier": "S",
           "hero_id": "rudy",
           "tx": "T6"
         },
         {
           "category": "DEFENSE",
-          "tier": "A",
+          "tier": "B",
           "hero_id": "rook",
           "tx": "T6"
         },
@@ -4508,6 +4558,12 @@ const TIER_LIST_DATA = {
           "category": "DEFENSE",
           "tier": "D",
           "hero_id": "aragon",
+          "tx": "T6"
+        },
+        {
+          "category": "DEFENSE",
+          "tier": "SS",
+          "hero_id": "li",
           "tx": "T6"
         },
         {
@@ -4579,12 +4635,6 @@ const TIER_LIST_DATA = {
         {
           "category": "UNIVERSAL",
           "tier": "SSS",
-          "hero_id": "judas",
-          "tx": "T6"
-        },
-        {
-          "category": "UNIVERSAL",
-          "tier": "SSS",
           "hero_id": "giyu-tomioka",
           "tx": "T2"
         },
@@ -4605,6 +4655,12 @@ const TIER_LIST_DATA = {
           "tier": "SS",
           "hero_id": "eileene",
           "tx": "T0"
+        },
+        {
+          "category": "UNIVERSAL",
+          "tier": "SS",
+          "hero_id": "judas",
+          "tx": "T6"
         },
         {
           "category": "UNIVERSAL",
@@ -4693,17 +4749,27 @@ const TIER_LIST_DATA = {
       ],
       "changelog": [
         {
-          "date": "2026-11-25",
+          "date": "2026-11-29",
           "by_category": {
+            "ATTACK": [
+              "Fai ~ SS > SSS"
+            ],
             "DEFENSE": [
-              "Li ~ Added to SS-Tier"
+              "Rook ~ A > B"
+            ]
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "by_category": {
+            "MAGIC": [
+              "Bael ~ Added to SS-Tier"
+            ],
+            "ATTACK": [
+              "Fai ~ C > SS"
             ],
             "UNIVERSAL": [
-              "Giyu Tomioka ~ SS > SSS",
-              "Aris ~ SSS > S"
-            ],
-            "SUPPORT": [
-              "Lina ~ A > SS"
+              "Judas ~ SSS > SS"
             ]
           }
         },
@@ -4730,7 +4796,7 @@ const TIER_LIST_DATA = {
       "key": "guild-war",
       "label": "Guild War",
       "group": "pvp",
-      "last_edit": "2026-11-25",
+      "last_edit": "2026-11-26",
       "categories": [
         {
           "key": "ATTACK",
@@ -4808,14 +4874,8 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "ATTACK",
-          "tier": "SS",
+          "tier": "SSS",
           "hero_id": "eve",
-          "tx": "T6"
-        },
-        {
-          "category": "ATTACK",
-          "tier": "SS",
-          "hero_id": "lu-bu",
           "tx": "T6"
         },
         {
@@ -4826,15 +4886,15 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "ATTACK",
-          "tier": "S",
-          "hero_id": "randgrid",
-          "tx": "T6"
+          "tier": "SS",
+          "hero_id": "fai",
+          "tx": "T2"
         },
         {
           "category": "ATTACK",
           "tier": "S",
-          "hero_id": "orkah",
-          "tx": "T2"
+          "hero_id": "lu-bu",
+          "tx": "T6"
         },
         {
           "category": "ATTACK",
@@ -4847,6 +4907,18 @@ const TIER_LIST_DATA = {
           "tier": "A",
           "hero_id": "branze-bransel",
           "tx": "T0"
+        },
+        {
+          "category": "ATTACK",
+          "tier": "A",
+          "hero_id": "randgrid",
+          "tx": "T6"
+        },
+        {
+          "category": "ATTACK",
+          "tier": "A",
+          "hero_id": "orkah",
+          "tx": "T2"
         },
         {
           "category": "ATTACK",
@@ -4875,7 +4947,7 @@ const TIER_LIST_DATA = {
         {
           "category": "ATTACK",
           "tier": "C",
-          "hero_id": "fai",
+          "hero_id": "ryan",
           "tx": "T0"
         },
         {
@@ -4889,12 +4961,6 @@ const TIER_LIST_DATA = {
           "tier": "C",
           "hero_id": "kyle",
           "tx": "T2"
-        },
-        {
-          "category": "ATTACK",
-          "tier": "C",
-          "hero_id": "ryan",
-          "tx": "T0"
         },
         {
           "category": "ATTACK",
@@ -4979,6 +5045,12 @@ const TIER_LIST_DATA = {
           "tier": "SS",
           "hero_id": "shinobu-kocho",
           "tx": "T2"
+        },
+        {
+          "category": "MAGIC",
+          "tier": "SS",
+          "hero_id": "bael",
+          "tx": "T6"
         },
         {
           "category": "MAGIC",
@@ -5103,19 +5175,13 @@ const TIER_LIST_DATA = {
         {
           "category": "DEFENSE",
           "tier": "SS",
-          "hero_id": "radgrid",
+          "hero_id": "li",
           "tx": "T6"
         },
         {
           "category": "DEFENSE",
           "tier": "SS",
-          "hero_id": "knox",
-          "tx": "T0"
-        },
-        {
-          "category": "DEFENSE",
-          "tier": "SS",
-          "hero_id": "li",
+          "hero_id": "radgrid",
           "tx": "T6"
         },
         {
@@ -5129,6 +5195,12 @@ const TIER_LIST_DATA = {
           "tier": "S",
           "hero_id": "aquila",
           "tx": "T6"
+        },
+        {
+          "category": "DEFENSE",
+          "tier": "S",
+          "hero_id": "knox",
+          "tx": "T0"
         },
         {
           "category": "DEFENSE",
@@ -5156,12 +5228,6 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "SUPPORT",
-          "tier": "S",
-          "hero_id": "rosie",
-          "tx": "T0"
-        },
-        {
-          "category": "SUPPORT",
           "tier": "A",
           "hero_id": "platin",
           "tx": "T6"
@@ -5174,9 +5240,15 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "SUPPORT",
-          "tier": "B",
+          "tier": "A",
           "hero_id": "alice",
           "tx": "T6"
+        },
+        {
+          "category": "SUPPORT",
+          "tier": "B",
+          "hero_id": "rosie",
+          "tx": "T0"
         },
         {
           "category": "SUPPORT",
@@ -5204,9 +5276,9 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "UNIVERSAL",
-          "tier": "S",
-          "hero_id": "aris",
-          "tx": "T6"
+          "tier": "SSS",
+          "hero_id": "judas",
+          "tx": "T2"
         },
         {
           "category": "UNIVERSAL",
@@ -5228,15 +5300,9 @@ const TIER_LIST_DATA = {
         },
         {
           "category": "UNIVERSAL",
-          "tier": "SS",
-          "hero_id": "mist",
-          "tx": "T2"
-        },
-        {
-          "category": "UNIVERSAL",
-          "tier": "SS",
-          "hero_id": "judas",
-          "tx": "T2"
+          "tier": "S",
+          "hero_id": "aris",
+          "tx": "T6"
         },
         {
           "category": "UNIVERSAL",
@@ -5249,6 +5315,12 @@ const TIER_LIST_DATA = {
           "tier": "S",
           "hero_id": "trude",
           "tx": "T6"
+        },
+        {
+          "category": "UNIVERSAL",
+          "tier": "S",
+          "hero_id": "mist",
+          "tx": "T2"
         },
         {
           "category": "UNIVERSAL",
@@ -5325,13 +5397,31 @@ const TIER_LIST_DATA = {
       ],
       "changelog": [
         {
-          "date": "2026-11-25",
+          "date": "2026-11-26",
           "by_category": {
             "SUPPORT": [
-              "Lina ~ B > SS"
+              "Alice ~ B > A",
+              "Lina ~ B > A",
+              "Rosie ~ S > B"
             ],
             "UNIVERSAL": [
-              "Aris ~ SSS > S"
+              "Aris ~ SSS > SS",
+              "Judas ~ SS > SSS",
+              "Mist ~ SS > S"
+            ],
+            "MAGIC": [
+              "Bael ~ Added to SS-Tier"
+            ],
+            "ATTACK": [
+              "Eve ~ SS > SSS",
+              "Fai ~ C > SS",
+              "Lu Bu ~ SS > S",
+              "Orkah ~ S > A",
+              "Randgrid ~ S > A"
+            ],
+            "DEFENSE": [
+              "Knox ~ SS > S",
+              "Li ~ SS > SSS"
             ]
           }
         },

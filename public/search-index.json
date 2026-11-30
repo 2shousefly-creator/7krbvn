@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T12:01:05.512735+00:00",
+ "generated": "2026-11-30T02:39:23.804243+00:00",
  "counts": {
   "pages": 247,
   "heroes": 126,
@@ -314,7 +314,7 @@
    "title": "Arena | 7K RBVN",
    "url": "arena.html",
    "group": "mode",
-   "desc": "Đội hình Arena PvP: 13 đội Attack, Magic, Tank, Hybrid và Universal, kèm thứ tự auto skill, pet và hero thay thế.",
+   "desc": "Đội hình Arena PvP: 17 đội Attack, Magic, Tank, Hybrid và Universal, kèm thứ tự auto skill, pet và hero thay thế.",
    "headings": [
     "Meta Prime",
     "Meta Lineups",
@@ -1830,7 +1830,7 @@
    "title": "Total War — PvP nhiều đội hình | 7K RBVN",
    "url": "total-war.html",
    "group": "mode",
-   "desc": "Đội hình Total War: 16 đội Physical, Magic, Tank, Universal và Death, kèm thứ tự skill tự động, điều kiện mở khóa, cách tính điểm, hạng và phần thưởng.",
+   "desc": "Đội hình Total War: 20 đội Physical, Magic, Tank, Universal và Death, kèm thứ tự skill tự động, điều kiện mở khóa, cách tính điểm, hạng và phần thưởng.",
    "headings": [
     "Đội hình Meta Prime",
     "Đội hình đề xuất",

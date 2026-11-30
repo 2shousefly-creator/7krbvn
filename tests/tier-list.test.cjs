@@ -311,7 +311,7 @@ function tierSections(rowsHtml) {
 
 test('PvP rows render merged: one group per tier, sorted rarity-then-name (live render)', async () => {
   const { els } = await renderTierList('?mode=arena');
-  assert.equal(els['tl-count'].textContent, 'Hiển thị 89 / 89 hero'); // 88 + Li (Arena SS, 2026-11-25)
+  assert.equal(els['tl-count'].textContent, 'Hiển thị 90 / 90 hero'); // 89 + Bael (Arena SS, 2026-11-29)
   const sections = tierSections(els['tl-rows'].innerHTML);
   assert.ok(sections.length > 0, 'arena must render tier rows');
   assert.ok(sections.some(s => s.tier === 'PHẾ'), 'arena must keep the PHẾ row');
@@ -328,19 +328,19 @@ test('PvP rows render merged: one group per tier, sorted rarity-then-name (live 
     }
   }
   const sss = sections.find(s => s.tier === 'SSS');
-  assert.deepEqual(sss.cards, ['clemyth', 'eileene', 'eve', 'giyu-tomioka', 'hayeon', 'judas', 'sunran', 'yoongun'],
-    'arena SSS row must list the 8 L+ heroes alphabetically (Aris down to S, 2026-11-25)');
+  assert.deepEqual(sss.cards, ['fai', 'clemyth', 'eileene', 'eve', 'giyu-tomioka', 'hayeon', 'judas', 'sunran', 'yoongun'],
+    'arena SSS row must list Fai (L++, SSS 2026-11-29) first, then the 8 L+ heroes alphabetically (Aris down to S, 2026-11-25)');
   const ss = sections.find(s => s.tier === 'SS');
-  assert.equal(ss.cards[0], 'gelidus', 'arena SS row must start with the only L++ hero, Gelidus');
+  assert.equal(ss.cards[0], 'gelidus', 'arena SS row must start with Gelidus, the first L++ hero');
   assert.deepEqual(ss.cards.slice(1),
-    ['dongyoung', 'omok', 'radgrid', 'shinobu-kocho', 'tanjiro-kamado', 'li'],
-    'arena SS row must continue with the L+ heroes alphabetically, then Li (R rarity, added 2026-11-25); Clemyth/Eve/Giyu left for SSS');
+    ['melia', 'bael', 'dongyoung', 'shinobu-kocho', 'tanjiro-kamado', 'li'],
+    'arena SS row must continue with Melia (L++, SS 2026-11-26), then the L+ heroes alphabetically — Bael (SS 2026-11-29) — then Li (R rarity, added 2026-11-25); Omok/Radgrid dropped to S/A, Clemyth/Eve/Giyu left for SSS');
 });
 
 test('role filter still narrows the merged PvP rows (live render)', async () => {
   const { els, roleBtns } = await renderTierList('?mode=arena');
   roleBtns.ATTACK.click();
-  assert.equal(els['tl-count'].textContent, 'Hiển thị 26 / 89 hero'); // total 89 after Li (Arena SS, 2026-11-25)
+  assert.equal(els['tl-count'].textContent, 'Hiển thị 26 / 90 hero'); // total 90 after Fai SSS + Bael/Melia SS (Atlas 26/11 + 29/11)
   const cards = [...els['tl-rows'].innerHTML.matchAll(/data-hero-popup="([^"]+)"/g)].map(m => m[1]);
   assert.equal(cards.length, 26, 'ATTACK filter must leave 26 cards in arena');
   assert.ok(cards.every(id => indexById.get(id).type === 'Attack'),
@@ -352,7 +352,7 @@ test('role filter still narrows the merged PvP rows (live render)', async () => 
     'filtered PvP rows must stay merged with no role headings');
   /* Toggling the same role off restores the full list. */
   roleBtns.ATTACK.click();
-  assert.equal(els['tl-count'].textContent, 'Hiển thị 89 / 89 hero'); // total 89 after Li (Arena SS, 2026-11-25)
+  assert.equal(els['tl-count'].textContent, 'Hiển thị 90 / 90 hero'); // total 90 after Fai SSS + Bael/Melia SS (Atlas 26/11 + 29/11)
 });
 
 test('PvE rows keep their per-category groups (live render)', async () => {

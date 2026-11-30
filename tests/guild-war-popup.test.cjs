@@ -91,21 +91,21 @@ if (!JSDOM) {
     test.skip('jsdom is not installed');
   });
 } else {
-  test('guild war page renders 54 defense teams and 140 counters', async () => {
+  test('guild war page renders 58 defense teams and 151 counters', async () => {
     const { window } = makeDom();
     const doc = window.document;
     await sleep(50);
     const tabs = [...doc.querySelectorAll('#tabs .tab')].map(t => t.textContent.replace(/\s+/g, ''));
-    assert.ok(tabs.some(t => t.startsWith('Tấtcả54')), 'Tất cả tab must count 54, got ' + tabs.join('|'));
-    assert.ok(tabs.some(t => t.startsWith('Physical25')), 'Physical tab must count 25');
-    assert.ok(tabs.some(t => t.startsWith('Tank19')), 'Tank tab must count 19');
-    assert.ok(tabs.some(t => t.startsWith('Magic10')), 'Magic tab must count 10');
-    assert.ok(tabs.some(t => t.startsWith('Thưviệnkhắcchế140')), 'counter library tab must count 140');
-    assert.equal(doc.querySelectorAll('#list [data-team]').length, 54, 'all tab must render 54 defense cards');
+    assert.ok(tabs.some(t => t.startsWith('Tấtcả58')), 'Tất cả tab must count 58, got ' + tabs.join('|'));
+    assert.ok(tabs.some(t => t.startsWith('Physical26')), 'Physical tab must count 26');
+    assert.ok(tabs.some(t => t.startsWith('Tank20')), 'Tank tab must count 20');
+    assert.ok(tabs.some(t => t.startsWith('Magic12')), 'Magic tab must count 12');
+    assert.ok(tabs.some(t => t.startsWith('Thưviệnkhắcchế151')), 'counter library tab must count 151');
+    assert.equal(doc.querySelectorAll('#list [data-team]').length, 58, 'all tab must render 58 defense cards');
     const ctrTab = [...doc.querySelectorAll('#tabs .tab')].find(t => t.textContent.includes('Thư viện khắc chế'));
     click(ctrTab);
     await sleep(50);
-    assert.equal(doc.querySelectorAll('#list [data-counter]').length, 140, 'counter tab must render 140 counter cards');
+    assert.equal(doc.querySelectorAll('#list [data-counter]').length, 151, 'counter tab must render 151 counter cards');
   });
 
   test('portrait click in a list card opens the hero popup, not the team sheet', async () => {
@@ -115,10 +115,10 @@ if (!JSDOM) {
     const firstCard = doc.querySelector('#list [data-team]');
     const portrait = firstCard.querySelector('[data-hero-popup]');
     assert.ok(portrait, 'list card must have a popup portrait');
-    assert.equal(portrait.getAttribute('data-hero-popup'), 'tanjiro-kamado', 'T1 first portrait is Tanjiro Kamado');
+    assert.equal(portrait.getAttribute('data-hero-popup'), 'eve', 'T1 first portrait is Eve');
     const modal = await openPopup(doc, portrait);
     assert.ok(!doc.getElementById('overlay').classList.contains('open'), 'team sheet must NOT open under the popup');
-    assert.match(modal.textContent, /Tanjiro/, 'popup must show the clicked hero');
+    assert.match(modal.textContent, /Eve/, 'popup must show the clicked hero');
     const closeBtn = modal.querySelector('.hx-modal-close');
     assert.ok(closeBtn, 'popup must have a close button');
     click(closeBtn);
@@ -139,13 +139,13 @@ if (!JSDOM) {
     await sleep(50);
     assert.ok(doc.getElementById('overlay').classList.contains('open'), 'team sheet must open');
     const boardPortraits = doc.querySelectorAll('#sheet [data-hero-popup]');
-    // T1 sheet: 3 portraits in the team zone + 3 in its formation board + 7 counters x 3.
-    assert.equal(boardPortraits.length, 27, 'T1 sheet must carry 27 popup portraits');
+    // T1 sheet: 3 portraits in the team zone + 3 in its formation board + 2 counters x 3.
+    assert.equal(boardPortraits.length, 12, 'T1 sheet must carry 12 popup portraits');
     const ids = [...boardPortraits].map(p => p.getAttribute('data-hero-popup'));
     assert.ok(ids.includes('sunran') && ids.includes('hayeon') && ids.includes('judas'),
       'board portraits must include Sunran, Hayeon and Judas, got ' + ids.join(','));
     const modal = await openPopup(doc, boardPortraits[0]);
-    assert.match(modal.textContent, /Tanjiro|Sunran|Hayeon/, 'board portrait popup must show its hero');
+    assert.match(modal.textContent, /Eve|Sunran|Hayeon/, 'board portrait popup must show its hero');
   });
 
   test('every opener row shows a real skill image from the Heroes data', async () => {
@@ -162,10 +162,13 @@ if (!JSDOM) {
       assert.ok(img.getAttribute('src').startsWith('assets/skills-raw/'),
         'opener icon must come from the Heroes skills-raw set, got ' + img.getAttribute('src'));
     }
-    // The Li rows (C4 of T1) used to render with an empty icon box: Li has
+    // The Li rows (C20 of T8) used to render with an empty icon box: Li has
     // no GW skill panel, so the old code had no image for them.
-    const liRows = rows.filter(r => r.textContent.includes('Li:'));
-    assert.ok(liRows.length > 0, 'T1 sheet must have Li opener rows');
+    // T1 has no Li counter in build -28, so open the T8 sheet for this check.
+    doc.querySelector('#list [data-team="T8"]').click();
+    await sleep(50);
+    const liRows = [...doc.querySelectorAll('#sheet .op-row')].filter(r => r.textContent.includes('Li:'));
+    assert.ok(liRows.length > 0, 'T8 sheet must have Li opener rows');
     for (const r of liRows) {
       assert.ok(r.querySelector('.op-ic img'), 'Li opener row must show a skill image');
     }
@@ -175,7 +178,9 @@ if (!JSDOM) {
     const { window } = makeDom();
     const doc = window.document;
     await sleep(50);
-    doc.querySelector('#list [data-team]').click();
+    // Sunran's Phantom Flying Blade opener row is C3 of T2 in build -28
+    // (T1 has no Sunran counter any more).
+    doc.querySelector('#list [data-team="T2"]').click();
     await sleep(50);
     const row = [...doc.querySelectorAll('#sheet .op-row')]
       .find(r => r.textContent.includes('Sunran:') && r.textContent.includes('Phantom Flying Blade'));
@@ -221,12 +226,12 @@ if (!JSDOM) {
   });
 
   test('skill popup text matches the hero detail page skill card (parity)', async () => {
-    // Yeonhee Skill 2 (C1 of T1) uses the 6★ kit, same as hero.html's
+    // Yeonhee Skill 2 (C33 of T9) uses the 6★ kit, same as hero.html's
     // default version — so both renders must produce identical skill text.
     const { window } = makeDom();
     const doc = window.document;
     await sleep(50);
-    doc.querySelector('#list [data-team]').click();
+    doc.querySelector('#list [data-team="T9"]').click();
     await sleep(50);
     const row = [...doc.querySelectorAll('#sheet .op-row')]
       .find(r => r.textContent.includes('Yeonhee:') && r.textContent.includes('Eternal Slumber'));
