@@ -57,10 +57,10 @@ const byCode = Object.fromEntries(data.defense.map(d => [d.code, d]));
 const popupIds = extractVarObject(html, 'HERO_POPUP_ID');
 const counterPets = extractVarObject(html, 'COUNTER_PETS');
 
-// 7k-note new season Round 3/18 (Pandoara), snapshot 2026-11-29: counter count per target.
-const COUNTERS_PER_TARGET = [2, 1, 1, 3, 3, 4, 5, 6, 12, 2, 4, 5, 9, 2, 2, 2, 1, 4, 6, 2, 1, 1, 4, 1, 1, 4, 3, 3, 4, 2, 3, 2, 1, 2, 3, 5, 2, 1, 5, 2, 4, 1, 1, 3, 1, 1, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0];
-// Targets with no auto skill set on 7k-note (API snapshot 2026-11-29).
-const NO_SKILL_DEFENSE = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T9', 'T10', 'T14', 'T15', 'T16', 'T17', 'T20', 'T21', 'T23', 'T26', 'T28', 'T31', 'T32', 'T33', 'T37', 'T41', 'T45', 'T46', 'T57'];
+// 7k-note new season Round 3/18 (Pandoara), snapshot 2026-12-01: counter count per target.
+const COUNTERS_PER_TARGET = [3, 2, 6, 2, 1, 1, 1, 5, 1, 3, 3, 4, 5, 12, 2, 4, 9, 2, 2, 2, 1, 4, 6, 2, 1, 1, 4, 1, 1, 4, 3, 3, 4, 2, 3, 2, 1, 2, 3, 5, 2, 1, 5, 2, 4, 1, 1, 3, 1, 1, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0];
+// Targets with no auto skill set on 7k-note (API snapshot 2026-12-01).
+const NO_SKILL_DEFENSE = ['T1', 'T2', 'T4', 'T5', 'T6', 'T7', 'T9', 'T10', 'T11', 'T12', 'T13', 'T14', 'T15', 'T18', 'T19', 'T20', 'T21', 'T24', 'T25', 'T27', 'T30', 'T32', 'T35', 'T36', 'T37', 'T41', 'T45', 'T49', 'T50', 'T61'];
 
 test('every inline script on the page compiles (no stray text outside comments)', () => {
   // Regression guard: a half-replaced comment once left two orphaned lines
@@ -73,26 +73,26 @@ test('every inline script on the page compiles (no stray text outside comments)'
   }
 });
 
-test('guild war team page carries build -28: 58 defense (7k-note only) + 151 counters', () => {
-  assert.equal(data.defense.length, 58);
-  assert.equal(Object.keys(data.counters).length, 151); // counters is an object keyed by code
-  assert.deepEqual(data.defense.map(d => d.code), Array.from({ length: 58 }, (_, i) => 'T' + (i + 1)),
-    'defense codes must be T1..T58 in 7k-note target order');
-  assert.deepEqual(Object.keys(data.counters), Array.from({ length: 151 }, (_, i) => 'C' + (i + 1)),
-    'counter codes must be C1..C151 in target order');
-  assert.ok(html.includes('v2026.11.29-28'), 'version must be bumped to -28');
-  assert.ok(!html.includes('v2026.11.23-24'), 'old version string must be gone');
+test('guild war team page carries build -29: 62 defense (7k-note only) + 158 counters', () => {
+  assert.equal(data.defense.length, 62);
+  assert.equal(Object.keys(data.counters).length, 158); // counters is an object keyed by code
+  assert.deepEqual(data.defense.map(d => d.code), Array.from({ length: 62 }, (_, i) => 'T' + (i + 1)),
+    'defense codes must be T1..T62 in 7k-note target order');
+  assert.deepEqual(Object.keys(data.counters), Array.from({ length: 158 }, (_, i) => 'C' + (i + 1)),
+    'counter codes must be C1..C158 in target order');
+  assert.ok(html.includes('v2026.12.01-29'), 'version must be bumped to -29');
+  assert.ok(!html.includes('v2026.11.29-28'), 'old version string must be gone');
   // Group split from the 7k-note tags[0] (โจมตี->Physical, ถึก->Tank, เวทย์->Magic).
   const groups = {};
   for (const d of data.defense) groups[d.group] = (groups[d.group] || 0) + 1;
-  assert.deepEqual(groups, { physical: 26, tank: 20, magic: 12 });
+  assert.deepEqual(groups, { physical: 27, tank: 21, magic: 14 });
   // No team from the old build may survive: old codes (P*, M*, DE*, ST*) are gone.
   for (const d of data.defense) assert.match(d.code, /^T\d+$/, d.code + ' must be a T-code');
   for (const c of Object.keys(data.counters)) assert.match(c, /^C\d+$/, c + ' must be a C-code');
 });
 
 test('defense counter links match the 7k-note snapshot, and every defense cites its target', () => {
-  for (let n = 1; n <= 58; n++) {
+  for (let n = 1; n <= 62; n++) {
     const d = byCode['T' + n];
     assert.equal(d.counters.length, COUNTERS_PER_TARGET[n - 1], `T${n} must link ${COUNTERS_PER_TARGET[n - 1]} counters`);
     for (const c of d.counters) assert.ok(data.counters[c], `T${n} links to missing counter ${c}`);
@@ -101,145 +101,196 @@ test('defense counter links match the 7k-note snapshot, and every defense cites 
   }
   // Every counter is linked from exactly one defense team.
   const linked = data.defense.flatMap(d => d.counters);
-  assert.equal(linked.length, 151);
-  assert.equal(new Set(linked).size, 151, 'no counter may be linked twice');
+  assert.equal(linked.length, 158);
+  assert.equal(new Set(linked).size, 158, 'no counter may be linked twice');
 });
 
 test('browser-verified targets 1-2 render exactly (front/back rows, pets, skill order)', () => {
-  // Build -28: 3 new teams at the top. T1 Eve/Fai/Sunran and T2
-  // Melia/Bael/Yoongun have no auto skill set on 7k-note; T6 is the
-  // old T1 of build -27 (Giyu/Judas/Eileene), also without auto skills.
+  // Build -29: 4 new teams at #4-#7 push the old top down. T1 is now
+  // Melia/Bael/Yoongun (old T2) and T2 is Eve/Fai/Sunran (old T1);
+  // T6 is the new Eileene/Clemyth/Judas team. None of the three has an
+  // auto skill set on 7k-note.
   const t1 = byCode.T1;
-  assert.deepEqual(t1.heroes.map(h => h.name), ['Eve', 'Fai', 'Sunran']);
-  assert.deepEqual(t1.front, ['Eve', 'Fai']);
-  assert.deepEqual(t1.back, ['Sunran']);
-  assert.equal(t1.pet, 'Jeo');
-  assert.deepEqual(t1.petBackup, []);
-  assert.ok(t1.formation.startsWith('Defense (4-1)'));
+  assert.deepEqual(t1.heroes.map(h => h.name), ['Melia', 'Bael', 'Yoongun']);
+  assert.deepEqual(t1.front, ['Melia']);
+  assert.deepEqual(t1.back, ['Bael', 'Yoongun']);
+  assert.equal(t1.pet, 'Yeonji');
+  assert.deepEqual(t1.petBackup, ['Yu']);
+  assert.ok(t1.formation.startsWith('Balanced (3-2)'));
   assert.deepEqual(t1.skills, []);
   const t2 = byCode.T2;
-  assert.deepEqual(t2.heroes.map(h => h.name), ['Melia', 'Bael', 'Yoongun']);
-  assert.deepEqual(t2.front, ['Melia']);
-  assert.deepEqual(t2.back, ['Bael', 'Yoongun']);
-  assert.equal(t2.pet, 'Yeonji');
-  assert.deepEqual(t2.petBackup, ['Yu']);
-  assert.ok(t2.formation.startsWith('Balanced (3-2)'));
+  assert.deepEqual(t2.heroes.map(h => h.name), ['Eve', 'Fai', 'Sunran']);
+  assert.deepEqual(t2.front, ['Eve', 'Fai']);
+  assert.deepEqual(t2.back, ['Sunran']);
+  assert.equal(t2.pet, 'Jeo');
+  assert.deepEqual(t2.petBackup, []);
+  assert.ok(t2.formation.startsWith('Defense (4-1)'));
   assert.deepEqual(t2.skills, []);
   const t6 = byCode.T6;
-  assert.deepEqual(t6.heroes.map(h => h.name), ['Giyu Tomioka', 'Judas (Awakening)', 'Eileene']);
-  assert.deepEqual(t6.front, ['Giyu Tomioka']);
-  assert.deepEqual(t6.back, ['Judas (Awakening)', 'Eileene']);
+  assert.deepEqual(t6.heroes.map(h => h.name), ['Eileene', 'Clemyth', 'Judas (Awakening)']);
+  assert.deepEqual(t6.front, ['Eileene', 'Clemyth']);
+  assert.deepEqual(t6.back, ['Judas (Awakening)']);
   assert.equal(t6.pet, 'Ruu');
-  assert.deepEqual(t6.petBackup, ['Karam', 'Pike', 'Jeb']);
-  assert.ok(t6.formation.startsWith('Attack (1-4)'));
+  assert.deepEqual(t6.petBackup, []);
+  assert.ok(t6.formation.startsWith('Basic (2-3)'));
   assert.deepEqual(t6.skills, []);
-  // T1 counter #1 (C1): Hayeon Skill 1 -> Giyu Skill 2 -> Hayeon Skill 2.
+  // T1 counter #1 (C1): Sunran Skill 2 -> Fai Skill 2 -> Sunran Skill 1.
   assert.deepEqual(data.counters.C1.skills.map(s => [s.hero, s.slot, s.name]), [
-    ['Hayeon', 'Skill 1', 'Spirit Shackles'],
-    ['Giyu Tomioka', 'Skill 2', 'Water Breathing Tenth Form: Constant Flux'],
-    ['Hayeon', 'Skill 2', 'Moon-Sealing Gate'],
+    ['Sunran', 'Skill 2', 'Phantom Flying Blade'],
+    ['Fai', 'Skill 2', "Flame Dragon's Greetings"],
+    ['Sunran', 'Skill 1', 'Chained Slash'],
   ]);
-  // T49 (Aris + Gelidus + Rudy): the Nov 13 browser read said Front Aris+Rudy
+  // T53 (Aris + Gelidus + Rudy): the Nov 13 browser read said Front Aris+Rudy
   // with Gelidus in Back — WRONG. The API (front=3) and a fresh detail-page
   // read (browser 2026-11-17) agree: all three are in Front, Back is empty.
-  const t49 = byCode.T49;
-  assert.deepEqual(t49.heroes.map(h => h.name), ['Aris', 'Gelidus', 'Rudy']);
-  assert.deepEqual(t49.front, ['Aris', 'Gelidus', 'Rudy']);
-  assert.deepEqual(t49.back, []);
-  assert.equal(t49.pet, 'Ruu');
-  assert.deepEqual(t49.skills.map(s => [s.hero, s.slot, s.name]), [
+  const t53 = byCode.T53;
+  assert.deepEqual(t53.heroes.map(h => h.name), ['Aris', 'Gelidus', 'Rudy']);
+  assert.deepEqual(t53.front, ['Aris', 'Gelidus', 'Rudy']);
+  assert.deepEqual(t53.back, []);
+  assert.equal(t53.pet, 'Ruu');
+  assert.deepEqual(t53.skills.map(s => [s.hero, s.slot, s.name]), [
     ['Rudy', 'Skill 1', 'Sword of Condemnation'],
     ['Aris', 'Skill 2', 'Finishing Blow'],
     ['Rudy', 'Skill 2', 'Walls of Conviction'],
   ]);
 });
 
-test('build -28: 3 new teams at the top, all old teams renumbered (rev 490 -> 507)', () => {
-  // Same 55 old teams, only the order changed: T1-T3 are new (Bael debuts
-  // on 7k-note in T2 and T3), old T10 jumps to T4, old T8 to T5, and the
+test('build -29: 4 new teams at #4-#7, all old teams renumbered (rev 507 -> 545)', () => {
+  // Same 58 old teams, only the order changed: T4-T7 are new (Bael in T4
+  // and T5), old T2 jumps to T1, old T1 to T2, old T8 to T3, and the
   // rest shift down. Hero sets, front/back rows, pets and skill chains
   // move with the team, not with the code.
   const expected = {
-    T1: ['Eve', 'Fai', 'Sunran'],
-    T2: ['Melia', 'Bael', 'Yoongun'],
-    T3: ['Dongyoung', 'Bael', 'Yoongun'],
-    T4: ['Giyu Tomioka', 'Aris', 'Judas (Awakening)'],
-    T5: ['Eileene', 'Eve', 'Zenitsu Agatsuma'],
-    T6: ['Giyu Tomioka', 'Judas (Awakening)', 'Eileene'],
-    T7: ['Hayeon', 'Yoongun', 'Shinobu Kocho'],
-    T8: ['Eve', 'Tanjiro Kamado', 'Sunran'],
-    T9: ['Yoongun', 'Dongyoung', 'Shinobu Kocho'],
-    T10: ['Eileene', 'Hayeon', 'Judas (Awakening)'],
-    T11: ['Eileene', 'Judas (Awakening)', 'Zenitsu Agatsuma'],
-    T12: ['Eileene', 'Zenitsu Agatsuma', 'Tanjiro Kamado'],
-    T13: ['Dellons', 'Eileene', 'Zenitsu Agatsuma'],
+    T1: ['Melia', 'Bael', 'Yoongun'],
+    T2: ['Eve', 'Fai', 'Sunran'],
+    T3: ['Eve', 'Tanjiro Kamado', 'Sunran'],
+    T4: ['Skuld', 'Melia', 'Bael'],
+    T5: ['Bael', 'Hayeon', 'Yoongun'],
+    T6: ['Eileene', 'Clemyth', 'Judas (Awakening)'],
+    T7: ['Karl Heron', 'Zenitsu Agatsuma', 'Tanjiro Kamado'],
+    T8: ['Eileene', 'Zenitsu Agatsuma', 'Tanjiro Kamado'],
+    T9: ['Dongyoung', 'Bael', 'Yoongun'],
+    T10: ['Giyu Tomioka', 'Aris', 'Judas (Awakening)'],
+    T11: ['Eileene', 'Eve', 'Zenitsu Agatsuma'],
+    T12: ['Giyu Tomioka', 'Judas (Awakening)', 'Eileene'],
+    T13: ['Hayeon', 'Yoongun', 'Shinobu Kocho'],
+    T14: ['Yoongun', 'Dongyoung', 'Shinobu Kocho'],
+    T15: ['Eileene', 'Hayeon', 'Judas (Awakening)'],
+    T16: ['Eileene', 'Judas (Awakening)', 'Zenitsu Agatsuma'],
+    T17: ['Dellons', 'Eileene', 'Zenitsu Agatsuma'],
   };
   for (const [code, heroes] of Object.entries(expected)) {
     assert.deepEqual(byCode[code].heroes.map(h => h.name), heroes, code + ' must be the renumbered team');
   }
 });
 
-test('build -28 content changes: 6 new counters (4 on the 3 new teams, 2 on old teams)', () => {
-  // (a) T1 counter #1 (C1): Giyu / Gelidus / Hayeon, pet Ruu.
-  assert.equal(byCode.T1.counters.length, 2);
-  assert.deepEqual(data.counters.C1.heroes.map(h => h.name), ['Giyu Tomioka', 'Gelidus', 'Hayeon']);
-  assert.equal(data.counters.C1.pet, 'Ruu');
-  assert.deepEqual(data.counters.C1.petBackup, []);
-  assert.deepEqual(data.counters.C1.skills.map(s => [s.hero, s.slot, s.name]), [
-    ['Hayeon', 'Skill 1', 'Spirit Shackles'],
-    ['Giyu Tomioka', 'Skill 2', 'Water Breathing Tenth Form: Constant Flux'],
-    ['Hayeon', 'Skill 2', 'Moon-Sealing Gate'],
-  ]);
-  assert.deepEqual(counterPets.C1, ['Ruu']);
-  // (b) T1 counter #2 (C2): Giyu / Hayeon / Judas, pet Karam.
-  assert.deepEqual(data.counters.C2.heroes.map(h => h.name), ['Giyu Tomioka', 'Hayeon', 'Judas (Awakening)']);
-  assert.equal(data.counters.C2.pet, 'Karam');
+test('build -29 content changes: 7 new counters (5 on the 4 new teams, 2 on T1)', () => {
+  // (a) T1 counter #2 (C2): Melia / Skuld / Yoongun, pet Yeonji.
+  assert.equal(byCode.T1.counters.length, 3);
+  assert.deepEqual(data.counters.C2.heroes.map(h => h.name), ['Melia', 'Skuld', 'Yoongun']);
+  assert.equal(data.counters.C2.pet, 'Yeonji');
   assert.deepEqual(data.counters.C2.petBackup, []);
   assert.deepEqual(data.counters.C2.skills.map(s => [s.hero, s.slot, s.name]), [
-    ['Giyu Tomioka', 'Skill 2', 'Water Breathing Tenth Form: Constant Flux'],
-    ['Hayeon', 'Skill 2', 'Moon-Sealing Gate'],
-    ['Hayeon', 'Skill 1', 'Spirit Shackles'],
+    ['Skuld', 'Skill 2', "Constellation's Secret"],
+    ['Yoongun', 'Skill 2', 'Rapid Volley'],
+    ['Yoongun', 'Skill 1', 'Tenfold Barrage'],
   ]);
-  // (c) T2 counter #1 (C3): Eve / Fai / Sunran, pet Jeo.
-  assert.equal(byCode.T2.counters.length, 1);
-  assert.deepEqual(data.counters.C3.heroes.map(h => h.name), ['Eve', 'Fai', 'Sunran']);
+  assert.deepEqual(counterPets.C2, ['Yeonji']);
+  // (b) T1 counter #3 (C3): Branze & Bransel / Tanjiro / Sunran, pet Jeo.
+  assert.deepEqual(data.counters.C3.heroes.map(h => h.name), ['Branze & Bransel', 'Tanjiro Kamado', 'Sunran']);
   assert.equal(data.counters.C3.pet, 'Jeo');
   assert.deepEqual(data.counters.C3.petBackup, []);
   assert.deepEqual(data.counters.C3.skills.map(s => [s.hero, s.slot, s.name]), [
+    ['Tanjiro Kamado', 'Skill 2', 'Hinokami Kagura: Dancing Flash'],
+    ['Branze & Bransel', 'Skill 2', "Saviors' Condemnation"],
     ['Sunran', 'Skill 2', 'Phantom Flying Blade'],
-    ['Fai', 'Skill 2', "Flame Dragon's Greetings"],
+  ]);
+  // (c) T4 counter #1 (C12): Eve / Ballista / Sunran, pet Jeo.
+  assert.equal(byCode.T4.counters.length, 2);
+  assert.deepEqual(data.counters.C12.heroes.map(h => h.name), ['Eve', 'Ballista', 'Sunran']);
+  assert.equal(data.counters.C12.pet, 'Jeo');
+  assert.deepEqual(data.counters.C12.petBackup, []);
+  assert.deepEqual(data.counters.C12.skills.map(s => [s.hero, s.slot, s.name]), [
+    ['Sunran', 'Skill 2', 'Phantom Flying Blade'],
+    ['Ballista', 'Skill 2', 'Shadow of Death'],
     ['Sunran', 'Skill 1', 'Chained Slash'],
   ]);
-  // (d) T3 counter #1 (C4): Hayeon / Eileene / Judas, pet Jeb.
-  assert.equal(byCode.T3.counters.length, 1);
-  assert.deepEqual(data.counters.C4.heroes.map(h => h.name), ['Hayeon', 'Eileene', 'Judas (Awakening)']);
-  assert.equal(data.counters.C4.pet, 'Jeb');
-  assert.deepEqual(data.counters.C4.petBackup, []);
+  // (d) T4 counter #2 (C13): Shinobu / Dongyoung / Yoongun, pet Yeonji.
+  assert.deepEqual(data.counters.C13.heroes.map(h => h.name), ['Shinobu Kocho', 'Dongyoung', 'Yoongun']);
+  assert.equal(data.counters.C13.pet, 'Yeonji');
+  assert.deepEqual(data.counters.C13.petBackup, []);
+  assert.deepEqual(data.counters.C13.skills.map(s => [s.hero, s.slot, s.name]), [
+    ['Yoongun', 'Skill 2', 'Rapid Volley'],
+    ['Shinobu Kocho', 'Skill 2', 'Insect Breathing Dance of the Dragonfly: Compound Eye Hexagon'],
+    ['Yoongun', 'Skill 1', 'Tenfold Barrage'],
+  ]);
+  // (e) T5 counter #1 (C14): Bael / Melia / Yoongun, pet Yeonji.
+  assert.equal(byCode.T5.counters.length, 1);
+  assert.deepEqual(data.counters.C14.heroes.map(h => h.name), ['Bael', 'Melia', 'Yoongun']);
+  assert.equal(data.counters.C14.pet, 'Yeonji');
+  assert.deepEqual(data.counters.C14.petBackup, []);
+  assert.deepEqual(data.counters.C14.skills.map(s => [s.hero, s.slot, s.name]), [
+    ['Yoongun', 'Skill 2', 'Rapid Volley'],
+    ['Bael', 'Skill 2', "Night's Lament"],
+    ['Bael', 'Skill 1', 'Queen of Silver'],
+  ]);
+  // (f) T6 counter #1 (C15): Dongyoung / O'Mok / Yoongun, pet Yeonji + Yu, Jeo reserve.
+  assert.equal(byCode.T6.counters.length, 1);
+  assert.deepEqual(data.counters.C15.heroes.map(h => h.name), ['Dongyoung', "O'Mok", 'Yoongun']);
+  assert.equal(data.counters.C15.pet, 'Yeonji');
+  assert.deepEqual(data.counters.C15.petBackup, ['Yu', 'Jeo']);
+  assert.deepEqual(data.counters.C15.skills.map(s => [s.hero, s.slot, s.name]), [
+    ['Yoongun', 'Skill 2', 'Rapid Volley'],
+    ["O'Mok", 'Skill 1', "Tiger's Chivalry"],
+    ['Yoongun', 'Skill 1', 'Tenfold Barrage'],
+  ]);
+  assert.deepEqual(counterPets.C15, ['Yeonji', 'Yu', 'Jeo']);
+  // (g) T7 counter #1 (C16): Giyu / Shinobu / Trude, pet Karam.
+  assert.equal(byCode.T7.counters.length, 1);
+  assert.deepEqual(data.counters.C16.heroes.map(h => h.name), ['Giyu Tomioka', 'Shinobu Kocho', 'Trude']);
+  assert.equal(data.counters.C16.pet, 'Karam');
+  assert.deepEqual(data.counters.C16.petBackup, []);
+  assert.deepEqual(data.counters.C16.skills.map(s => [s.hero, s.slot, s.name]), [
+    ['Trude', 'Skill 2', "Slash n' Bash"],
+    ['Shinobu Kocho', 'Skill 2', 'Insect Breathing Dance of the Dragonfly: Compound Eye Hexagon'],
+    ['Shinobu Kocho', 'Skill 1', 'Insect Breathing Dance of the Bee Sting: True Flutter'],
+  ]);
+});
+
+test('build -29 content changes: 3 old counters changed (T2 skill order + replacement, T3 skill swap)', () => {
+  // T2 (old T1) counter Giyu/Gelidus/Hayeon (C4): Hayeon Skill 2 now opens,
+  // Giyu Skill 2 drops to last (was Hayeon S1 -> Giyu S2 -> Hayeon S2).
+  assert.deepEqual(data.counters.C4.heroes.map(h => h.name), ['Giyu Tomioka', 'Gelidus', 'Hayeon']);
+  assert.equal(data.counters.C4.pet, 'Ruu');
   assert.deepEqual(data.counters.C4.skills.map(s => [s.hero, s.slot, s.name]), [
-    ['Eileene', 'Skill 1', "Empress's Wrath"],
+    ['Hayeon', 'Skill 2', 'Moon-Sealing Gate'],
     ['Hayeon', 'Skill 1', 'Spirit Shackles'],
-    ['Judas (Awakening)', 'Skill 2', 'Final Power'],
+    ['Giyu Tomioka', 'Skill 2', 'Water Breathing Tenth Form: Constant Flux'],
   ]);
-  // (e) T4 counter #3 (C7): Radgrid / Pallanus / Aris, pet Ruu + Jeb reserve.
-  assert.deepEqual(data.counters.C7.heroes.map(h => h.name), ['Radgrid', 'Pallanus', 'Aris']);
-  assert.equal(data.counters.C7.pet, 'Ruu');
-  assert.deepEqual(data.counters.C7.petBackup, ['Jeb']);
+  // T2 counter Giyu/Hayeon/Judas (old C2) was replaced outright by
+  // Eve/Zenitsu/Fai (C5), pet Eirin.
+  assert.deepEqual(data.counters.C5.heroes.map(h => h.name), ['Eve', 'Zenitsu Agatsuma', 'Fai']);
+  assert.equal(data.counters.C5.pet, 'Eirin');
+  assert.deepEqual(data.counters.C5.skills.map(s => [s.hero, s.slot, s.name]), [
+    ['Eve', 'Skill 2', 'Paradise for Two'],
+    ['Fai', 'Skill 2', "Flame Dragon's Greetings"],
+    ['Zenitsu Agatsuma', 'Skill 2', 'Thunder Breathing First Form: Thunderclap and Flash Eightfold'],
+  ]);
+  // T3 (old T8) counter Li/Clemyth/Rudy (C7): 2nd skill swapped from
+  // Rudy Skill 1 to Clemyth Skill 2.
+  assert.deepEqual(data.counters.C7.heroes.map(h => h.name), ['Li', 'Clemyth', 'Rudy']);
+  assert.equal(data.counters.C7.pet, 'Pike');
   assert.deepEqual(data.counters.C7.skills.map(s => [s.hero, s.slot, s.name]), [
-    ['Radgrid', 'Skill 1', 'Rain of Spears'],
-    ['Radgrid', 'Skill 2', 'Skies Ablaze'],
-    ['Pallanus', 'Skill 2', 'Operation: Annihilation'],
+    ['Clemyth', 'Skill 1', 'Perfect Trap'],
+    ['Clemyth', 'Skill 2', 'Defiance of Nature'],
+    ['Rudy', 'Skill 2', 'Walls of Conviction'],
   ]);
-  assert.deepEqual(counterPets.C7, ['Ruu', 'Jeb']);
-  // (f) T5 counter #3 (C10): Juri / Melia / Silvesta, pet Merparrow.
-  assert.deepEqual(data.counters.C10.heroes.map(h => h.name), ['Juri', 'Melia', 'Silvesta (Awakening)']);
-  assert.equal(data.counters.C10.pet, 'Merparrow');
-  assert.deepEqual(data.counters.C10.petBackup, ['Yeonji', 'Jeo']);
-  assert.deepEqual(data.counters.C10.skills.map(s => [s.hero, s.slot, s.name]), [
-    ['Melia', 'Skill 2', 'Crystalline Breath'],
-    ['Juri', 'Skill 2', 'Ultimate Verdict'],
-    ['Melia', 'Skill 1', "Crystal Dragon's Mirrors"],
-  ]);
-  assert.deepEqual(counterPets.C10, ['Merparrow', 'Yeonji', 'Jeo']);
+  // T8 (old T12) counters only reordered: Juri/Dongyoung/Yoongun (C18) is
+  // now #2, Skuld/Dongyoung/Silvesta (C19) #3, Skuld/Dongyoung/Yoongun (C20) #4.
+  assert.deepEqual(byCode.T8.counters, ['C17', 'C18', 'C19', 'C20', 'C21']);
+  assert.deepEqual(data.counters.C18.heroes.map(h => h.name), ['Juri', 'Dongyoung', 'Yoongun']);
+  assert.deepEqual(data.counters.C19.heroes.map(h => h.name), ['Skuld', 'Dongyoung', 'Silvesta (Awakening)']);
+  assert.deepEqual(data.counters.C20.heroes.map(h => h.name), ['Skuld', 'Dongyoung', 'Yoongun']);
 });
 
 test('every skill chain entry carries its Heroes icon and kit (build -21)', () => {
@@ -253,7 +304,7 @@ test('every skill chain entry carries its Heroes icon and kit (build -21)', () =
       assert.ok(['awk', 's6'].includes(s.kit), t.code + ' skill ' + s.name + ' must state its kit (awk/s6)');
     }
   }
-  assert.equal(n, 542, 'all 542 chain skills must carry icon + kit');
+  assert.equal(n, 563, 'all 563 chain skills must carry icon + kit');
   // The 13 rows that used to render with an empty icon box (Judas, Li, Rook,
   // Bai Jiao have no GW skill panel) now all have real icons.
   const noPanelHeroes = ['Judas (Awakening)', 'Li', 'Rook', 'Bai Jiao'];
@@ -293,17 +344,17 @@ test('popups sit above the sticky site header (build -21 z-index fix)', () => {
   assert.equal(z('.poverlay'), 320);
 });
 
-test('skill chains: 32 defense teams have 3 skills, 26 have none; every counter has a chain except C22', () => {
+test('skill chains: 32 defense teams have 3 skills, 30 have none; every counter has a chain except C8', () => {
   const withSkill = data.defense.filter(d => d.skills.length > 0);
   const withoutSkill = data.defense.filter(d => d.skills.length === 0);
-  assert.equal(withSkill.length, 32, '32/58 targets have their skill order set on 7k-note');
+  assert.equal(withSkill.length, 32, '32/62 targets have their skill order set on 7k-note');
   assert.deepEqual(withoutSkill.map(d => d.code).sort(), [...NO_SKILL_DEFENSE].sort());
   for (const d of withSkill) assert.equal(d.skills.length, 3, d.code + ' must have exactly 3 auto skills');
-  // C22 (counter of T8, the old T3) is the only counter with no skill set
+  // C8 (counter of T3, Giyu/Hayeon/Judas) is the only counter with no skill set
   // on 7k-note itself; every other counter has 1-3.
-  assert.deepEqual(data.counters.C22.skills, [], 'C22 must have no auto skill (none set on 7k-note)');
+  assert.deepEqual(data.counters.C8.skills, [], 'C8 must have no auto skill (none set on 7k-note)');
   for (const [code, c] of Object.entries(data.counters)) {
-    if (code === 'C22') continue;
+    if (code === 'C8') continue;
     assert.ok(c.skills.length >= 1, code + ' must have at least 1 auto skill');
     assert.ok(c.skills.length <= 3, code + ' must have at most 3 auto skills');
     for (const s of c.skills) {
@@ -379,7 +430,7 @@ test('no PROPOSED flags remain: build -20 is 7k-note-verified only', () => {
 });
 
 test('COUNTER_PETS lists each counter pet plus its reserve pets', () => {
-  assert.equal(Object.keys(counterPets).length, 151);
+  assert.equal(Object.keys(counterPets).length, 158);
   for (const [code, c] of Object.entries(data.counters)) {
     assert.deepEqual(counterPets[code], [c.pet, ...c.petBackup], code + ' pets must be main + reserves');
   }
@@ -407,7 +458,7 @@ test('the guild war page matches the site chrome: light-only, sticky nav, site f
   assert.ok(html.includes('class="site-header"'), 'guild war page must use the standard site header');
   assert.ok(html.includes('.hero{display:block'), 'guild war team-hero cells must stay blocks (not the styles-v3 banner grid)');
   assert.ok(html.includes('class="site-footer"'), 'guild war page must use the standard site footer');
-  assert.ok(html.includes('Meta v2026.11.29-28'), 'the meta build version must survive the footer swap');
+  assert.ok(html.includes('Meta v2026.12.01-29'), 'the meta build version must survive the footer swap');
   assert.ok(html.includes('class="back-to-top"'), 'guild war page must have a back-to-top button');
   assert.ok(html.includes('id="dau-trang"'), 'the footer "Về đầu trang" link needs its anchor');
 });
