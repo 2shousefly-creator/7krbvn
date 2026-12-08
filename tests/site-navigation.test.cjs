@@ -163,10 +163,12 @@ test('no auto dark mode: no page may flip to dark from the system theme', () => 
 });
 
 test('Atlas layout (light): Arena and Total War use the Atlas structure with real portraits', () => {
-  // team counts come from the Atlas compilations themselves (Atlas 29/11):
-  // Arena 17 teams (Attack 5, Magic 3, Tank 4, Hybrid 3, Universal 2) with 3 Meta Prime;
+  // team counts come from the Atlas compilations themselves (Atlas 02/12):
+  // Arena 13 teams (Attack 3, Magic 2, Tank 4, Hybrid 2, Universal 2) with 3 Meta Prime;
   // Total War 20 teams (Physical 4, Magic 6, Tank 5, Universal 2, Death 3) with 4 Meta Prime.
-  const expected = { 'arena.html': { teams: 17, primes: 3 }, 'total-war.html': { teams: 20, primes: 4 } };
+  // Arena badges are 37, not 13*3: Tank #6's autoskill names Clemyth twice,
+  // but Clemyth is not on that team, so only Li S1 renders a priority badge.
+  const expected = { 'arena.html': { teams: 13, primes: 3, badges: 37 }, 'total-war.html': { teams: 20, primes: 4, badges: 60 } };
   for (const [file, exp] of Object.entries(expected)) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(html.includes('href="atlas.css"'), `${file} must load the Atlas-layout stylesheet`);
@@ -180,7 +182,7 @@ test('Atlas layout (light): Arena and Total War use the Atlas structure with rea
     const panels = html.match(/class="at-askill-panel"/g) || [];
     assert.equal(panels.length, exp.teams, `${file} must show one Auto Skill Priority panel per team`);
     const badges = html.match(/(?:Priority|Ưu tiên) [123]/g) || [];
-    assert.equal(badges.length, exp.teams * 3, `${file} must mark Priority/Ưu tiên 1/2/3 in every panel`);
+    assert.equal(badges.length, exp.badges ?? exp.teams * 3, `${file} must mark Priority/Ưu tiên 1/2/3 in every panel`);
     const primes = html.match(/at-prime-card/g) || [];
     assert.equal(primes.length, exp.primes, `${file} must show the ${exp.primes} Meta Prime cards`);
     const cells = html.match(/at-hero-cell/g) || [];

@@ -509,12 +509,9 @@ test('empty main-stat lines are hidden and fully-empty builds hide the whole gea
     'popup mainStatHtml must hide an empty main-stat line instead of showing "— × 2"');
   assert.ok(detail.includes('gearEmpty'), 'detail page must detect fully-empty builds to hide the gear block');
   assert.ok(popup.includes('gearEmpty'), 'popup must detect fully-empty builds to hide the gear block');
-  /* Real Atlas data behind the fix: exactly 4 fully-empty builds + 1 partial. */
-  const shinobu = JSON.parse(fs.readFileSync(path.join(root, 'data', 'heroes', 'shinobu-kocho.json'), 'utf8'));
-  const b6 = shinobu.builds.find((b) => b.name === 'Tower of Trials');
-  assert.deepEqual(b6.gear, { sets: [], weapon: [], armor: [] }, 'Shinobu Build 6 must be fully empty in Atlas data');
-  assert.deepEqual(b6.substats, []);
-  assert.deepEqual(b6.acc, []);
+  /* Real Atlas data behind the fix: 3 fully-empty builds (Biscuit x3) + 1 partial.
+     Shinobu's fully-empty 'Tower of Trials' build used to be the 4th, but Atlas
+     deleted it in the 07/12 sync (builds 6 -> 5, merged into 'Lethal Single-Target'). */
   const biscuit = JSON.parse(fs.readFileSync(path.join(root, 'data', 'heroes', 'biscuit.json'), 'utf8'));
   for (const name of ['Advent Expedition', 'Castle Rush', 'Sudden Raid']) {
     const b = biscuit.builds.find((x) => x.name === name);

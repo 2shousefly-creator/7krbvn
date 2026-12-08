@@ -13,7 +13,7 @@ test('corridor: Destiny Card tier list section exists', () => {
 });
 
 test('corridor: 160 card rows across 6 tier groups', () => {
-  const expected = { ss: 33, s: 36, a: 31, b: 36, c: 14, d: 10 };
+  const expected = { ss: 33, s: 39, a: 29, b: 29, c: 22, d: 8 };
   let total = 0;
   for (const [tier, count] of Object.entries(expected)) {
     const m = html.match(new RegExp(`id="tier-${tier}".*?<tbody>(.*?)</tbody>`, 's'));
@@ -27,11 +27,11 @@ test('corridor: 160 card rows across 6 tier groups', () => {
 
 test('corridor: tier headings carry counts', () => {
   assert.ok(html.includes('Tier SS — 33 Card'));
-  assert.ok(html.includes('Tier S — 36 Card'));
-  assert.ok(html.includes('Tier A — 31 Card'));
-  assert.ok(html.includes('Tier B — 36 Card'));
-  assert.ok(html.includes('Tier C — 14 Card'));
-  assert.ok(html.includes('Tier D — 10 Card'));
+  assert.ok(html.includes('Tier S — 39 Card'));
+  assert.ok(html.includes('Tier A — 29 Card'));
+  assert.ok(html.includes('Tier B — 29 Card'));
+  assert.ok(html.includes('Tier C — 22 Card'));
+  assert.ok(html.includes('Tier D — 8 Card'));
 });
 
 test('corridor: still 7 article sections, no source attribution', () => {
