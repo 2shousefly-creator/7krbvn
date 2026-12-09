@@ -187,7 +187,7 @@ test('search index: every entry carries a thumbnail image, or falls back to a gr
       }
     } else noImg.push(e.url);
   }
-  assert.equal(withImg, 653, `653 of 657 entries must carry an image, got ${withImg}`);
+  assert.equal(withImg, 654, `654 of 658 entries must carry an image, got ${withImg}`);
   // Only the JS-rendered pages with no static image fall back to an icon.
   assert.deepEqual(noImg.sort(), ['guild-war-team.html', 'hero.html',
     'tim-kiem.html', 'xac-suat-hieu-ung.html'],

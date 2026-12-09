@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-07T07:59:00.584434+00:00",
+ "generated": "2026-12-09T11:15:30.162750+00:00",
  "counts": {
-  "pages": 247,
+  "pages": 248,
   "heroes": 126,
   "chapters": 284,
-  "total": 657
+  "total": 658
  },
  "entries": [
   {
@@ -314,7 +314,7 @@
    "title": "Arena | 7K RBVN",
    "url": "arena.html",
    "group": "mode",
-   "desc": "Đội hình Arena PvP: 17 đội Attack, Magic, Tank, Hybrid và Universal, kèm thứ tự auto skill, pet và hero thay thế.",
+   "desc": "Đội hình Arena PvP: 13 đội Attack, Magic, Tank, Hybrid và Universal, kèm thứ tự auto skill, pet và hero thay thế.",
    "headings": [
     "Meta Prime",
     "Meta Lineups",
@@ -323,6 +323,22 @@
    ],
    "keys": "ARENA",
    "img": "assets/hero-ace.webp"
+  },
+  {
+   "title": "Chi tiết cập nhật 10/12 | 7K RBVN",
+   "url": "cap-nhat-10-12.html",
+   "group": "article",
+   "desc": "Chi tiết cập nhật 10/12: Gideon mới ra mắt cùng bản Thức tỉnh, Karma làm lại nội tại Fallen Sage, Bael vào thêm pool triệu hồi, trang phục Kagura và Daisy, cải tiến Corridor và Mercure's Lab.",
+   "headings": [
+    "Tướng mới & Thức tỉnh",
+    "Cân bằng tướng (Hero Balance Adjustment)",
+    "Nội dung mới (New Content)",
+    "Gói (Packs)",
+    "Sửa lỗi & lưu ý (System Improvements & Fixes)",
+    "Cùng khám phá Seven Knights Re:Birth"
+   ],
+   "keys": "Chi tiết cập nhật 10/12",
+   "img": "assets/update-12-09-gideon-awk.jpg"
   },
   {
    "title": "Chi tiết cập nhật 12/11 | 7K RBVN",
@@ -1556,7 +1572,7 @@
    "group": "article",
    "desc": "Hướng dẫn Newbie, meta Guild War, Castle Rush, Raid, Arena và chi tiết cập nhật mới nhất cho người chơi Việt Nam.",
    "headings": [
-    "Chi tiết cập nhật 26/11/2026",
+    "Chi tiết cập nhật 10/12/2026",
     "Hướng dẫn Newbie",
     "Cách build trang bị từng Hero",
     "Cách vượt Celestial Tower tầng 450",
@@ -1568,7 +1584,7 @@
     "Cùng khám phá Seven Knights Re:Birth"
    ],
    "keys": "Sổ tay Seven Knights Re:Birth",
-   "img": "assets/update-11-25-bael-awakened.jpg"
+   "img": "assets/update-12-09-gideon-awk.jpg"
   },
   {
    "title": "Nâng cấp Hero và xử lý bản sao | 7K RBVN",
