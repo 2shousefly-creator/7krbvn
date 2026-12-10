@@ -74,10 +74,10 @@ test('formula: totals() — hero passive, pet and checkbox take the max, not the
     sliders: { hit: 50, prob: 0, res: 0 }, skillKey: null, skillData: null,
   };
   const t = calc.totals(state, data);
-  // Hit Boost: max(hero 34, checkbox 37 — team-wide max, Ace 64 is Self-only) = 37
-  assert.equal(t.hitBoost, 37);
-  // atkHit = slider 50 + pet 31 + boost 37 = 118
-  assert.equal(t.atkHit, 118);
+  // Hit Boost: max(hero 34, checkbox 43 — team-wide max, Karma 43, Ace 64 is Self-only) = 43
+  assert.equal(t.hitBoost, 43);
+  // atkHit = slider 50 + pet 31 + boost 43 = 124
+  assert.equal(t.atkHit, 124);
 });
 
 test('formula: totals() — Death boost only counts for Death skills (via caller)', () => {
@@ -121,8 +121,8 @@ test('formula: all six ally bonuses at once — Spike Freeze (item 7)', () => {
     sliders: { hit: 50, prob: 10, res: 100 }, skillKey: 's1', skillData: hero.skills.s1,
   };
   const t = calc.totals(state, data);
-  assert.equal(t.hitBoost, 37); // max(34 passive, 37 checkbox)
-  assert.equal(t.atkHit, 112); // 50 + 25 + 37
+  assert.equal(t.hitBoost, 43); // max(34 passive, 43 checkbox)
+  assert.equal(t.atkHit, 118); // 50 + 25 + 43
   assert.equal(t.probBoost, 32);
   assert.equal(t.atkProb, 54); // 10 + 12 + 32 — Death Boost 25 NOT added (Freeze, not Death)
   assert.equal(t.deathBoost, 25); // exposed but unused for non-Death skills
@@ -150,7 +150,7 @@ test('formula: all six ally bonuses at once — Kris Death S1 (item 7)', () => {
   const t = calc.totals(state, data);
   // Death skill: the caller adds deathBoost to atkProb
   const atkProbTotal = t.atkProb + (calc.skillHasDeath(hero, 's1') ? t.deathBoost : 0);
-  assert.equal(t.atkHit, 112);
+  assert.equal(t.atkHit, 118);
   assert.equal(atkProbTotal, 79); // 10 + 12 + 32 + 25
   assert.equal(t.oppRes, 100);
   // Death base 60: 60 x (1 + 79% - 26%) x 1 = 91.8 -> 92; base 30 -> 45.9 -> 46
@@ -168,10 +168,10 @@ test('formula: high Resistance still bites with all bonuses on (item 7)', () => 
   };
   const t = calc.totals(state, data);
   assert.equal(t.oppRes, 200); // max(0, 200 + 37 - 37)
-  // effRes = 200 - 112 = 88; Freeze max base 70: 70 x 1.28 x 0.12 = 10.752 -> 11
+  // effRes = 200 - 118 = 82; Freeze max base 70: 70 x 1.28 x 0.18 = 16.128 -> 16
   const r = calc.calcChance(70, t.atkHit, t.atkProb, t.oppRes, t.probRed);
-  assert.equal(r.effRes, 88);
-  assert.equal(Math.round(r.pct), 11);
+  assert.equal(r.effRes, 82);
+  assert.equal(Math.round(r.pct), 16);
 });
 
 /* ---------- data integrity ---------- */
@@ -187,11 +187,11 @@ test('data: 126 heroes, 112 selectable, 14 greyed (no debuff skill)', () => {
 
 test('data: max bonus values are the TEAM-WIDE maxima (item 8 — self-only excluded)', () => {
   const data = loadData();
-  // hitBoost 37 (Freyja/Tanjiro — Ace 64 is Self-only), resRed 37 (Knox
-  // ultimate active — passive auras are 34), resBoost 37 (Clemyth S1 /
-  // Eve awakened — Orkah 49 / Sung Jinwoo 49 are Self-only).
+  // hitBoost 43 (Karma enhanced — Freyja/Tanjiro 37, Ace 64 is Self-only),
+  // resRed 37 (Knox ultimate active — passive auras are 34), resBoost 37
+  // (Clemyth S1 / Eve awakened — Orkah 49 / Sung Jinwoo 49 are Self-only).
   assert.deepEqual(data.maxValues, {
-    hitBoost: 37, resRed: 37, probBoost: 32,
+    hitBoost: 43, resRed: 37, probBoost: 32,
     deathBoost: 25, resBoost: 37, probRed: 26,
   });
 });
@@ -265,10 +265,10 @@ test('data: item 6 rescues — heroes previously greyed now selectable', () => {
   }
 });
 
-test('data: hero auto-bonuses — 26 heroes, Ace 64 (T6), Freyja conditional, scaled 45', () => {
+test('data: hero auto-bonuses — 29 heroes, Ace 64 (T6), Freyja conditional, scaled 45', () => {
   const data = loadData();
   const withAuto = data.heroes.filter(h => h.auto);
-  assert.equal(withAuto.length, 26);
+  assert.equal(withAuto.length, 29);
   const byId = Object.fromEntries(data.heroes.map(h => [h.id, h]));
   assert.equal(byId.ace.auto.grants.hit.value, 64);
   assert.equal(byId.ace.auto.grants.hit.tier, 'T6');
@@ -278,6 +278,13 @@ test('data: hero auto-bonuses — 26 heroes, Ace 64 (T6), Freyja conditional, sc
   assert.equal(byId.freyja.auto.grants.hit.cond, 'team');
   assert.equal(byId.diaochan.auto.grants.hit.cond, 'scaled');
   assert.equal(byId.diaochan.auto.grants.hit.value, 45);
+  assert.equal(byId.karma.auto.grants.hit.value, 43);
+  assert.equal(byId.karma.auto.grants.hit.target, 'Allies (Universal)');
+  assert.equal(byId.bael.auto.grants.resRed.value, 34);
+  assert.equal(byId.bael.auto.grants.resRed.target, 'All Enemies');
+  assert.equal(byId.fai.auto.grants.hit.value, 49);
+  assert.equal(byId.fai.auto.grants.hit.target, 'Self');
+  assert.equal(byId.fai.auto.grants.prob.value, 26);
 });
 
 test('data: pets — only Kree, Merparrow, Nikki selectable (max-enhanced)', () => {
@@ -321,7 +328,7 @@ test('page: calculator page has slots, sliders, checkboxes, result panel and sti
   assert.ok(!html.includes('ec-slider-hint'), 'slider hint must be removed');
   assert.ok(!html.includes('ec-hero-settings-hint'), 'hero settings hint must be removed');
   // item 8: checkbox labels carry the team-wide maxima
-  assert.ok(html.includes('Effect Hit Rate Boost +37%'));
+  assert.ok(html.includes('Effect Hit Rate Boost +43%'));
   assert.ok(html.includes('Effect Resist Reduction +37%'));
   assert.ok(html.includes('Effect Resist Boost +37%'));
   for (const k of ['hitBoost', 'resRed', 'probBoost', 'deathBoost', 'resBoost', 'probRed']) {
