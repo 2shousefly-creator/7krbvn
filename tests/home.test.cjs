@@ -334,7 +334,7 @@ test('hit/res guide article: fourth in Latest, first in Newbie, 5 sections', () 
   assert.ok(article.includes('href="newbie.html"'), 'Hit/Res guide must link back to the newbie listing');
 });
 
-test('corridor article: third in Latest, third in cap-nhat listing, 7 sections, every figure image exists', () => {
+test('corridor article: third in Latest, third in cap-nhat listing, 9 sections, every figure image exists', () => {
   const home = page('index.html');
   const latest = home.slice(home.indexOf('Bài viết mới nhất'),
     home.indexOf('</section>', home.indexOf('Bài viết mới nhất')));
@@ -354,7 +354,7 @@ test('corridor article: third in Latest, third in cap-nhat listing, 7 sections, 
   const article = page('corridor.html');
   assert.ok(article.includes('data-tag="CẬP NHẬT"') && !article.includes('<span class="article-tag">'),
     'the Corridor article must carry the implicit CẬP NHẬT tag');
-  assert.equal((article.match(/class="article-section"/g) || []).length, 7, 'Corridor article must have 7 sections');
+  assert.equal((article.match(/class="article-section"/g) || []).length, 9, 'Corridor article must have 9 sections');
   assert.ok(!article.includes('GameWith') && !article.includes('Atlas'), 'Corridor article must not attribute sources in the article');
   assert.ok(article.includes('href="cap-nhat.html"'), 'Corridor article must link back to the cap-nhat listing');
   assert.ok(article.includes('26/11/2026'), 'Corridor article must be dated by its go-live date 26/11');

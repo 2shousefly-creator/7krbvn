@@ -293,7 +293,7 @@ test('tiers merge across both heroes; NOT USED displays as PHẾ', () => {
   const rows = compare.tierRows(eve, judas);
   const arena = rows.find(r => r.mode === 'arena');
   assert.deepEqual(arena.a, { tier: 'SSS', tx: 'T6' }); // Eve up to SSS in Arena (2026-11-25)
-  assert.deepEqual(arena.b, { tier: 'SSS', tx: 'T6' });
+  assert.deepEqual(arena.b, { tier: 'S', tx: 'T6' }); // Judas down to S in Arena (2026-12-11)
   assert.ok(rows.some(r => r.mode === 'advent-expedition' && r.a === null && r.b.tier === 'SSS'),
     'Judas-only modes must still show, with Eve blank');
   assert.equal(rows[0].mode, 'arena', 'Arena must sort first');

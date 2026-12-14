@@ -163,17 +163,18 @@ test('no auto dark mode: no page may flip to dark from the system theme', () => 
 });
 
 test('Atlas layout (light): Arena and Total War use the Atlas structure with real portraits', () => {
-  // team counts come from the Atlas compilations themselves (Atlas 02/12):
-  // Arena 13 teams (Attack 3, Magic 2, Tank 4, Hybrid 2, Universal 2) with 3 Meta Prime;
-  // Total War 20 teams (Physical 4, Magic 6, Tank 5, Universal 2, Death 3) with 4 Meta Prime.
-  // Arena badges are 37, not 13*3: Tank #6's autoskill names Clemyth twice,
-  // but Clemyth is not on that team, so only Li S1 renders a priority badge.
-  const expected = { 'arena.html': { teams: 13, primes: 3, badges: 37 }, 'total-war.html': { teams: 20, primes: 4, badges: 60 } };
+  // team counts come from the Atlas compilations themselves (Atlas 14/12):
+  // Arena 10 teams (Attack 2, Magic 2, Tank 2, Hybrid 2, Universal 2) with 3 Meta Prime;
+  // Total War 24 displayed teams (Physical 7, Magic 8, Universal 8, Death 1;
+  // 4 further teams are marked Unused in the data and excluded), no Meta Prime.
+  // Arena badges are 26, not 10*3: Tank #6 and Universal #3 autoskill queues
+  // name heroes who are not on those teams, so only 1 badge renders on each.
+  const expected = { 'arena.html': { teams: 10, primes: 3, badges: 26 }, 'total-war.html': { teams: 24, primes: 0, badges: 72 } };
   for (const [file, exp] of Object.entries(expected)) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(html.includes('href="atlas.css"'), `${file} must load the Atlas-layout stylesheet`);
     assert.ok(html.includes('class="at-hero'), `${file} must have the Atlas hero banner`);
-    assert.ok(html.includes('class="at-prime"'), `${file} must have META PRIME summary cards`);
+    if (exp.primes > 0) assert.ok(html.includes('class="at-prime"'), `${file} must have META PRIME summary cards`);
     assert.ok(html.includes('class="at-tabs"'), `${file} must have the sticky archetype tab bar`);
     assert.ok(html.includes('id="at-search"'), `${file} must have the hero search box`);
     assert.ok(html.includes('class="at-autoskill"') || html.includes('class="at-askill"'), `${file} must show the auto skill priority for each team`);
@@ -187,7 +188,7 @@ test('Atlas layout (light): Arena and Total War use the Atlas structure with rea
     assert.equal(primes.length, exp.primes, `${file} must show the ${exp.primes} Meta Prime cards`);
     const cells = html.match(/at-hero-cell/g) || [];
     assert.equal(cells.length, exp.teams * 5, `${file} must show 5 heroes per team`);
-    assert.ok(!html.includes('Randgrid'), `${file} must not carry the old Randgrid typo`);
+    // Randgrid is a real hero (distinct from Radgrid) and appears in TW alternatives since 14/12.
     for (const src of new Set([...html.matchAll(/assets\/(hero(?:-awk)?-[a-z0-9-]+\.webp)/g)].map(m => m[1]))) {
       assert.ok(fs.existsSync(path.join(root, 'assets', src)), `${file} references missing portrait ${src}`);
     }
@@ -204,16 +205,16 @@ test('Total War card (Atlas-style, 18/11): Vietnamese labels, one portrait row, 
   assert.ok(html.includes('<div class="at-hero-copy" data-tag="TOTAL WAR">'), 'total-war.html must keep the implicit TOTAL WAR tag');
   assert.ok(!html.includes('<span class="article-tag">'), 'total-war.html must not show a tag chip');
   // Header: formation dot-icon chip + details toggle on every team.
-  assert.equal((html.match(/class="at-form-chip"/g) || []).length, 20, 'every team must show the formation dot-icon');
-  assert.equal((html.match(/class="at-details-btn"/g) || []).length, 20, 'every team must have a Xem chi tiết toggle');
+  assert.equal((html.match(/class="at-form-chip"/g) || []).length, 24, 'every team must show the formation dot-icon');
+  assert.equal((html.match(/class="at-details-btn"/g) || []).length, 24, 'every team must have a Xem chi tiết toggle');
   // Info row in Vietnamese: Tốc độ + Hạng phù hợp grade shields.
   assert.ok(html.includes('Không quan trọng'), 'speed must read Không quan trọng, not Negligible');
   assert.ok(!html.includes('Negligible'), 'total-war.html must not show the English speed label');
   assert.ok(html.includes('Hạng phù hợp'), 'total-war.html must label the tier-suitability shields');
-  assert.ok((html.match(/totalwar-grade-(normal|elite|superb|legendary)\.webp/g) || []).length >= 20,
+  assert.ok((html.match(/totalwar-grade-(normal|elite|superb|legendary)\.webp/g) || []).length >= 24,
     'total-war.html must show grade shield icons');
   // One portrait row per team, back-row heroes raised, no tier letters.
-  assert.equal((html.match(/class="at-team-row"/g) || []).length, 20, 'every team must have one portrait row');
+  assert.equal((html.match(/class="at-team-row"/g) || []).length, 24, 'every team must have one portrait row');
   assert.ok(!html.includes('class="at-board"'), 'total-war.html must not keep the old two-row formation board');
   assert.ok(!html.includes('at-tier t-'), 'total-war.html must not put tier badges on portraits');
   assert.ok(!html.includes('class="at-flow"'), 'total-war.html must not keep the old numbered skill flow');
@@ -222,9 +223,9 @@ test('Total War card (Atlas-style, 18/11): Vietnamese labels, one portrait row, 
   assert.ok(!html.includes('class="at-awk"'), 'total-war.html must not show AWK tags on team portraits');
   assert.ok(!html.includes('class="at-rarity"'), 'total-war.html must not show rarity tags on team portraits');
   const teamRows = html.match(/<div class="at-team-row">[\s\S]*?<div class="at-row-legend">/g) || [];
-  assert.equal(teamRows.length, 20, 'every team must have one portrait row to check for names');
+  assert.equal(teamRows.length, 24, 'every team must have one portrait row to check for names');
   assert.ok(teamRows.every(r => !r.includes('<b>')), 'team rows must not show hero names under portraits');
-  assert.equal((html.match(/hero-[a-z0-9-]+\.webp" alt="[^"]+" title="[^"]+"/g) || []).length, 100,
+  assert.equal((html.match(/hero-[a-z0-9-]+\.webp" alt="[^"]+" title="[^"]+"/g) || []).length, 120,
     'every team portrait must keep the hero name in alt/title');
   // Back row raised double (32px desktop / 20px mobile) vs the front row.
   const css = fs.readFileSync(path.join(root, 'atlas.css'), 'utf8');
@@ -233,11 +234,11 @@ test('Total War card (Atlas-style, 18/11): Vietnamese labels, one portrait row, 
   assert.ok(css.includes('.at-team-row .at-hero-cell{padding-top:20px}'),
     'atlas.css must raise back-row heroes 20px above the front row on mobile');
   // Vietnamese headings: translated, old English labels gone.
-  assert.ok(html.includes('Đội hình Meta Prime'), 'prime section heading must be Vietnamese');
+  assert.ok(!html.includes('Đội hình Meta Prime'), 'no Meta Prime teams in current data, so no prime section');
   assert.ok(html.includes('Đội hình đề xuất'), 'lineups heading must be Vietnamese');
   assert.ok(html.includes('Hero thay thế'), 'alternatives heading must be Vietnamese');
   assert.ok(html.includes('Thú cưng'), 'pet label must be Vietnamese');
-  assert.ok(html.includes('Xem đội'), 'prime card link must be Vietnamese');
+  assert.ok(!html.includes('at-prime-card'), 'no Meta Prime cards while TW data has none');
   assert.ok(!html.includes('Recommended Lineups'), 'total-war.html must not keep the English lineups heading');
   assert.ok(!html.includes('Alternatives —'), 'total-war.html must not keep the English alternatives heading');
   assert.ok(!html.includes('XEM ĐỘI'), 'total-war.html must not keep the English prime card link');
@@ -261,11 +262,11 @@ test('Total War card (Atlas-style, 18/11): Vietnamese labels, one portrait row, 
   assert.ok(!css.includes('.at-builds{'), 'atlas.css must not keep the removed build-details styles');
   assert.ok(html.includes('Hàng sau'), 'total-war.html must explain the red back-row dots');
   assert.ok(html.includes('Hàng trước'), 'total-war.html must explain the blue front-row dots');
-  // Skill panel: exactly one per team, Vietnamese title, 60 Vietnamese pills.
+  // Skill panel: exactly one per team, Vietnamese title, 72 Vietnamese pills.
   assert.ok(html.includes('Thứ tự dùng skill tự động'), 'skill panel title must be Vietnamese');
   assert.ok(!html.includes('Auto Skill Priority'), 'total-war.html must not show the English skill title');
   const vi = html.match(/Ưu tiên [123]/g) || [];
-  assert.equal(vi.length, 60, 'total-war.html must mark Ưu tiên 1/2/3 in every panel');
+  assert.equal(vi.length, 72, 'total-war.html must mark Ưu tiên 1/2/3 in every panel');
   assert.ok(!html.includes('Priority 1') && !html.includes('Priority 2') && !html.includes('Priority 3'),
     'total-war.html must not keep English Priority badges');
   // No source attribution anywhere visible.

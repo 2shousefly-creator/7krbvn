@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-10T10:03:40.162906+00:00",
+ "generated": "2026-12-14T02:29:49.893874+00:00",
  "counts": {
   "pages": 248,
-  "heroes": 126,
+  "heroes": 127,
   "chapters": 284,
-  "total": 658
+  "total": 659
  },
  "entries": [
   {
@@ -314,7 +314,7 @@
    "title": "Arena | 7K RBVN",
    "url": "arena.html",
    "group": "mode",
-   "desc": "Đội hình Arena PvP: 13 đội Attack, Magic, Tank, Hybrid và Universal, kèm thứ tự auto skill, pet và hero thay thế.",
+   "desc": "Đội hình Arena PvP: 10 đội Attack, Magic, Tank, Hybrid và Universal, kèm thứ tự auto skill, pet và hero thay thế.",
    "headings": [
     "Meta Prime",
     "Meta Lineups",
@@ -1303,6 +1303,8 @@
     "Card và kỹ năng phụ — sức mạnh thu thập trong run",
     "Kết quả khám phá: Exploration Points, Codex và Ranking",
     "Growth và phần thưởng — càng chơi càng mạnh",
+    "Tier list hero theo Destiny",
+    "Đội hình gợi ý theo nhiệm vụ",
     "Cùng khám phá Seven Knights Re:Birth"
    ],
    "keys": "Corridor – Chế độ PvE Roguelite mới",
@@ -1847,9 +1849,8 @@
    "title": "Total War — PvP nhiều đội hình | 7K RBVN",
    "url": "total-war.html",
    "group": "mode",
-   "desc": "Đội hình Total War: 20 đội Physical, Magic, Tank, Universal và Death, kèm thứ tự skill tự động, điều kiện mở khóa, cách tính điểm, hạng và phần thưởng.",
+   "desc": "Đội hình Total War: 24 đội Physical, Magic, Universal và Death, kèm thứ tự skill tự động, điều kiện mở khóa, cách tính điểm, hạng và phần thưởng.",
    "headings": [
-    "Đội hình Meta Prime",
     "Đội hình đề xuất",
     "Mở khóa Total War",
     "Điểm & Hạng",
@@ -3898,7 +3899,7 @@
    "group": "hero",
    "desc": "L+ · Universal · Four Lords of Old",
    "headings": [],
-   "keys": "Buffer Healer Tank 3-Target DPS",
+   "keys": "Buffer Healer Tank 4/5-Target DPS",
    "img": "assets/hero-karma.webp"
   },
   {
@@ -4287,6 +4288,15 @@
    "headings": [],
    "keys": "Debuffer Unique",
    "img": "assets/hero-rosie.webp"
+  },
+  {
+   "title": "Gideon",
+   "url": "hero.html?id=gideon",
+   "group": "hero",
+   "desc": "L+ · Universal · Apostles of the Abyss · Thức tỉnh",
+   "headings": [],
+   "keys": "4/5-Target DPS Buffer Unique Debuffer",
+   "img": "assets/hero-gideon.webp"
   },
   {
    "title": "Chương 1 — Bạn thành thù",
