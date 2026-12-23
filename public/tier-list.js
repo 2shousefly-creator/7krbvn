@@ -23,7 +23,7 @@
    * stay in English: they are in-game proper names. */
   var CATEGORY_LABEL = {
     ATTACK: 'Tấn công', MAGIC: 'Phép thuật', DEFENSE: 'Phòng thủ',
-    SUPPORT: 'Hỗ trợ', UNIVERSAL: 'Đa năng',
+    SUPPORT: 'Hỗ trợ', UNIVERSAL: 'Đa năng', CHAOS: 'Chaos',
     DAMAGE_DEALERS: 'Gây sát thương',
     BUFFERS_DEBUFFERS: 'Buff / Debuff',
     UNIQUE_TANK_HEAL: 'Vai trò đặc biệt · Tank · Hồi máu',
@@ -35,7 +35,7 @@
   };
   var ROLE_LABEL = {
     ATTACK: 'Tấn công', MAGIC: 'Phép thuật', DEFENSE: 'Phòng thủ',
-    SUPPORT: 'Hỗ trợ', UNIVERSAL: 'Đa năng'
+    SUPPORT: 'Hỗ trợ', UNIVERSAL: 'Đa năng', CHAOS: 'Chaos'
   };
   var PUD_MODES = ['power-up-dungeon', 'power-up-dungeon-roles'];
 

@@ -248,13 +248,13 @@ test('skill detail never drops content: extra Vietnamese groups and English fall
   assert.equal(wukongS2.variants[0].groups[0].lang, 'vi');
   assert.equal(wukongS2.variants[0].groups[1].lang, 'en');
   assert.equal(wukongS2.variants[0].groups[2].lang, 'en');
-  // Jupy S1 (TRƯỚC): no tips_vi anywhere, so the 3 effect explanations
-  // fall back to English instead of vanishing.
+  // Jupy S1 (TRƯỚC): tips_vi filled in 2026-12-16, so the 3 effect
+  // explanations render in Vietnamese.
   const jupyS1 = compare.skillDetail(jupy).find(s => s.type === 'Skill 1');
   assert.equal(jupyS1.variants[0].tips.length, 3, 'Jupy S1 TRƯỚC must keep its 3 effect explanations');
-  assert.ok(jupyS1.variants[0].tips.every(t => t.lang === 'en'), 'Jupy S1 tips fall back to English');
-  assert.ok(jupyS1.variants[0].tips[0].body.includes('The skill changes'),
-    'Jupy S1 English tip body must be present as fallback');
+  assert.ok(jupyS1.variants[0].tips.every(t => t.lang === 'vi'), 'Jupy S1 tips render in Vietnamese');
+  assert.ok(jupyS1.variants[0].tips[0].body.includes('Skill thay đổi'),
+    'Jupy S1 Vietnamese tip body must be present');
   assert.equal(jupyS1.variants[1].tips.length, 0, 'Jupy S1 SAU (Swift Shots) has no effect explanations');
 });
 
