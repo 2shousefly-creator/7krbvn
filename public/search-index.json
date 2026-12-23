@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-16T10:59:16.742259+00:00",
+ "generated": "2026-12-23T10:37:37.353862+00:00",
  "counts": {
-  "pages": 248,
+  "pages": 249,
   "heroes": 127,
   "chapters": 284,
-  "total": 659
+  "total": 660
  },
  "entries": [
   {
@@ -356,6 +356,23 @@
    ],
    "keys": "Chi tiết cập nhật 12/11",
    "img": "assets/update-11-11-eve-awakened.jpg"
+  },
+  {
+   "title": "Chi tiết cập nhật 24/12 | 7K RBVN",
+   "url": "cap-nhat-24-12.html",
+   "group": "article",
+   "desc": "Chi tiết cập nhật 24/12: Martial Overlord Teo — tướng Chaos đầu tiên ra mắt, Rachel thức tỉnh Flames of Revival, vai trò Chaos mới, Story Event Requiem For Those Who Cannot Return, trang phục Skuld, Rachel, Eileene và cải tiến Corridor.",
+   "headings": [
+    "Tướng mới & Thức tỉnh",
+    "Cân bằng tướng (Hero Balance Adjustments)",
+    "Nội dung mới (New Content)",
+    "Cải tiến nội dung (Content Improvement)",
+    "Gói (New Packs)",
+    "Sửa lỗi & lưu ý (System Improvements & Fixes)",
+    "Cùng khám phá Seven Knights Re:Birth"
+   ],
+   "keys": "Chi tiết cập nhật 24/12",
+   "img": "assets/update-12-23-teo.jpg"
   },
   {
    "title": "Chi tiết cập nhật 26/11 | 7K RBVN",
@@ -1574,7 +1591,7 @@
    "group": "article",
    "desc": "Hướng dẫn Newbie, meta Guild War, Castle Rush, Raid, Arena và chi tiết cập nhật mới nhất cho người chơi Việt Nam.",
    "headings": [
-    "Chi tiết cập nhật 10/12/2026",
+    "Chi tiết cập nhật 24/12/2026",
     "Hướng dẫn Newbie",
     "Cách build trang bị từng Hero",
     "Cách vượt Celestial Tower tầng 450",
@@ -1586,7 +1603,7 @@
     "Cùng khám phá Seven Knights Re:Birth"
    ],
    "keys": "Sổ tay Seven Knights Re:Birth",
-   "img": "assets/update-12-09-gideon-awk.jpg"
+   "img": "assets/update-12-23-teo.jpg"
   },
   {
    "title": "Nâng cấp Hero và xử lý bản sao | 7K RBVN",
